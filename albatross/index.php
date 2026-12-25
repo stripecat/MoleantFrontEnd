@@ -1,6 +1,6 @@
 <?php
 
-# The start page of Albatross, the operating system: what it is, for a curious visitor.
+# The start page of Albatross, the system: what it is, for a curious visitor.
 #
 # A public page like /support/: it does not load config.php or inc/security.php, so no credentials are in memory and
 # it does not depend on the API being up. Claims about memory and disk are goals until they have been measured on the
@@ -9,8 +9,8 @@
 define("INMOLEANT", "TRUE");
 
 # Settings for the header: sections edge to edge, none of the old scripts.
-$pagetitle = "Albatross: an easy, light and private operating system";
-$pagedesc = "Albatross is an operating system built on Debian Linux that gives older computers new life. Easy to use with keyboard and mouse, touch or a gamepad, and with no telemetry.";
+$pagetitle = "Albatross: an easy, light and private system";
+$pagedesc = "Albatross is a system built on Debian Linux that gives older computers new life. Easy to use with keyboard and mouse, touch or a gamepad, and with no telemetry.";
 $pageclass = "site-main-wide";
 $lightpage = TRUE;
 $albatrosspage = "index";
@@ -120,7 +120,7 @@ $ways = array(
 		<div class="albatross-scene">
 			<div class="albatross-scene-text">
 				<p class="albatross-film-big">We believe technology should last longer, do less harm, and put people first.</p>
-				<p>That's why we're building an operating system that gives old computers a new purpose and a new lease on life.</p>
+				<p>That's why we're building a system that gives old computers a new purpose and a new lease on life.</p>
 			</div>
 		</div>
 
@@ -156,7 +156,7 @@ $ways = array(
 					<span class="albatross-merge-arrow" aria-hidden="true"><i class="zmdi zmdi-long-arrow-right"></i></span>
 					<span class="albatross-merge-logo"><img src="/image/albatross/mark-pine.svg" width="48" height="48" alt=""></span>
 				</div>
-				<p class="albatross-film-big">The only operating system that works just as well with a keyboard and mouse, touch or a gamepad.</p>
+				<p class="albatross-film-big">The only system that works just as well with a keyboard and mouse, touch or a gamepad.</p>
 				<p>Not added afterwards. Built for it from the ground up.</p>
 			</div>
 		</div>
@@ -165,20 +165,19 @@ $ways = array(
 			<div class="albatross-scene-text">
 				<p class="albatross-film-big">Giving old hardware new life means using what you have.</p>
 				<p class="albatross-film-lines"><span>An old computer.</span> <span>A gamepad.</span> <span>A tablet.</span></p>
-				<p class="albatross-film-huge">It doesn't matter.</p>
 			</div>
 		</div>
 
 		<div class="albatross-scene">
 			<div class="albatross-scene-text">
 				<p class="albatross-film-lines albatross-film-big"><span>Your computer is yours.</span> <span>Your data is yours.</span></p>
-				<p>Your privacy should never be the price of using an operating system.</p>
+				<p>Your privacy should never be the price of using a system.</p>
 			</div>
 		</div>
 
 		<div class="albatross-scene">
 			<div class="albatross-scene-text">
-				<p class="albatross-film-big">We believe a good operating system shouldn't demand more from your hardware, your time, or your trust than necessary.</p>
+				<p class="albatross-film-big">We believe a good system shouldn't demand more from your hardware, your time, or your trust than necessary.</p>
 				<p>It should simply work &mdash; quietly, efficiently, and reliably.</p>
 			</div>
 		</div>
@@ -208,9 +207,9 @@ $ways = array(
 <section class="about-hero albatross-hero" id="albatross-overview" aria-labelledby="overview-title" tabindex="-1">
 	<div class="site-section-inner albatross-hero-grid">
 		<div>
-			<span class="site-eyebrow">An operating system from Moleant</span>
+			<span class="site-eyebrow">A system from Moleant</span>
 			<h2 class="albatross-hero-title" id="overview-title">New life for an old computer</h2>
-			<p class="about-lead">Albatross is an operating system built on Debian Linux. Your apps sit in a ring around a bird, and everything works with a keyboard and mouse, touch or a gamepad. It is made for computers about ten years old, and it has no telemetry.</p>
+			<p class="about-lead">Albatross is a system built on Debian Linux. Your apps sit in a ring around a bird, and everything works with a keyboard and mouse, touch or a gamepad. It is made for computers about ten years old, and it has no telemetry.</p>
 
 			<p class="albatross-status"><span class="albatross-status-dot" aria-hidden="true"></span> In development. Not yet available for download.</p>
 
@@ -377,6 +376,10 @@ $ways = array(
 			<li class="albatross-app">
 				<img src="/image/albatross/app-settings.svg" width="48" height="48" alt="">
 				<span><strong>Settings</strong><span>Wi-Fi, Bluetooth, sound, updates, profiles and privacy, with a search of its own.</span></span>
+			</li>
+			<li class="albatross-app">
+				<img src="/image/albatross/app-security-control.svg" width="48" height="48" alt="">
+				<span><strong>Security Control</strong><span>What can be made safer, with the way to each fix. Run the firewall, and see in one place what companies collect through what you have turned on.</span></span>
 			</li>
 		</ul>
 	</div>

@@ -1,15 +1,15 @@
 <?php
 
-# The privacy policy of Albatross, the operating system. It is a summary for the public of docs/privacy.md in the
+# The privacy policy of the Albatross system. It is a summary for the public of docs/privacy.md in the
 # albatross repository, which is the full list: when that list changes, change this page too.
 #
-# This page covers the operating system. Visiting www.moleant.com is covered by /privacy.php and /cookies.php.
+# This page covers the system. Visiting www.moleant.com is covered by /privacy.php and /cookies.php.
 # A public page like /support/: no config.php, no inc/security.php.
 
 define("INMOLEANT", "TRUE");
 
 $pagetitle = "Privacy policy - Albatross";
-$pagedesc = "Albatross has no telemetry. What the operating system connects to, what stays on your computer, and how to turn things off.";
+$pagedesc = "Albatross has no telemetry. What the system connects to, what stays on your computer, and how to turn things off.";
 $pageclass = "site-main-wide";
 $lightpage = TRUE;
 $albatrosspage = "privacy";
@@ -44,7 +44,7 @@ include __DIR__ . "/inc/bar.php";
 
 			<h2>Who we are</h2>
 			<p>Albatross is made by Moleant AB, Långholmsgatan 7A, 117 33 Stockholm, Sweden. Questions about this policy go to <a href="mailto:support@moleant.com?subject=Albatross%20privacy">support@moleant.com</a>.</p>
-			<p>This policy covers Albatross, the operating system. Visiting this website is covered by Moleant's <a href="/privacy.php">privacy policy</a> and <a href="/cookies.php">cookie policy</a>.</p>
+			<p>This policy covers the Albatross system. Visiting this website is covered by Moleant's <a href="/privacy.php">privacy policy</a> and <a href="/cookies.php">cookie policy</a>.</p>
 
 			<h2>What we collect</h2>
 			<p>Nothing. Albatross has no telemetry, usage statistics, crash reports or advertising, and it does not report to Moleant. We do not know who uses it or how.</p>

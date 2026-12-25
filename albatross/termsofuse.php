@@ -1,13 +1,13 @@
 <?php
 
-# The terms of use of Albatross, the operating system. The terms of this website are /termsofuse.php.
+# The terms of use of the Albatross system. The terms of this website are /termsofuse.php.
 # Governing law and the consumer clause follow those terms, so the two do not contradict each other.
 # A public page like /support/: no config.php, no inc/security.php.
 
 define("INMOLEANT", "TRUE");
 
 $pagetitle = "Terms of use - Albatross";
-$pagedesc = "The terms for using Albatross, the operating system from Moleant AB.";
+$pagedesc = "The terms for using the Albatross system from Moleant AB.";
 $pageclass = "site-main-wide";
 $lightpage = TRUE;
 $albatrosspage = "terms";
@@ -21,7 +21,7 @@ include __DIR__ . "/inc/bar.php";
 	<div class="site-section-inner">
 		<span class="site-eyebrow">Albatross</span>
 		<h1 id="terms-title">Terms of use</h1>
-		<p class="about-lead">The terms for using Albatross, the operating system. By installing or using it, you accept them.</p>
+		<p class="about-lead">The terms for using the Albatross system. By installing or using it, you accept them.</p>
 		<p class="albatross-updated">Last updated 25 December 2026</p>
 	</div>
 </section>
@@ -41,7 +41,7 @@ include __DIR__ . "/inc/bar.php";
 			</div>
 
 			<h2>1. About these terms</h2>
-			<p>These terms apply to Albatross, the operating system, including its updates. Albatross is made by Moleant AB ("we", "us"), Långholmsgatan 7A, 117 33 Stockholm, Sweden, VAT number SE559197098201.</p>
+			<p>These terms apply to the Albatross system, including its updates. Albatross is made by Moleant AB ("we", "us"), Långholmsgatan 7A, 117 33 Stockholm, Sweden, VAT number SE559197098201.</p>
 			<p>This website has its own <a href="/termsofuse.php">terms of use</a>. How Albatross handles your data is described in its <a href="/Albatross/privacy.php">privacy policy</a>.</p>
 
 			<h2>2. A system in development</h2>
