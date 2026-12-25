@@ -3,6 +3,9 @@
 // when it is scrolled out of view (so it costs nothing while the rest of the page is read), and each scene fades in as
 // it comes into view. A visitor who has asked for less motion gets the still and no fades, and can start the film with
 // the button.
+//
+// Further down the page, the parts marked .albatross-reveal (the bars and the three ways in) play when they come into
+// view; see the end of this file.
 
 (function () {
     var film = document.querySelector(".albatross-film");
@@ -96,4 +99,46 @@
     }
 
     showState();
+})();
+
+// The parts further down the page that play when they come into view. Without the script, or with less motion asked
+// for, they stand still in their final form (the CSS only moves them under .albatross-motion).
+(function () {
+    var parts = document.querySelectorAll(".albatross-reveal");
+    if (!parts.length || !("IntersectionObserver" in window)) {
+        return;
+    }
+    document.documentElement.classList.add("albatross-motion");
+
+    // How far each icon of the three ways in has to glide to reach the bird. Measured from the dot in its place, which
+    // never moves, so it can be measured again while the icons are on their way.
+    function measure(part) {
+        var logo = part.querySelector(".albatross-ways-logo");
+        if (!logo) {
+            return;
+        }
+        var to = logo.getBoundingClientRect();
+        part.querySelectorAll(".albatross-way").forEach(function (way) {
+            var from = way.querySelector(".albatross-way-dot").getBoundingClientRect();
+            var icon = way.querySelector(".albatross-way-icon");
+            icon.style.setProperty("--dx", (to.left + to.width / 2 - from.left - from.width / 2) + "px");
+            icon.style.setProperty("--dy", (to.top + to.height / 2 - from.top - from.height / 2) + "px");
+        });
+    }
+
+    var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                measure(entry.target);
+            }
+            entry.target.classList.toggle("is-visible", entry.isIntersecting);
+        });
+    }, { threshold: 0.5 });
+
+    parts.forEach(function (part) {
+        observer.observe(part);
+    });
+    window.addEventListener("resize", function () {
+        parts.forEach(measure);
+    });
 })();

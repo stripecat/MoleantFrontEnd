@@ -1704,6 +1704,239 @@ main.site-main-wide > .row {
   100% { opacity: 0; transform: scale(1.9); }
 }
 
+/* The three ways in, as rows of an icon and a description. Still, that is all. Where motion is allowed, the bird
+   stands in a column of its own beside the rows; when they come into view the icons glide into it (the distances are
+   measured by js/albatross-film.js into --dx and --dy) and a dot in each icon's colour is left, so the rows become
+   three points. */
+
+.albatross-ways-logo {
+  display: none;
+}
+
+.albatross-ways-list {
+  display: grid;
+  gap: 1rem;
+  list-style: none;
+}
+
+.albatross-way {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.25rem;
+  border: 1px solid #e0e0e1;
+  border-radius: 14px;
+  background: #f9f9f8;
+}
+
+.albatross-way-icon,
+.albatross-way-dot {
+  grid-area: 1 / 1;
+  justify-self: center;
+}
+
+.albatross-way-icon {
+  position: relative;
+  z-index: 2;
+}
+
+.albatross-way-icon svg {
+  display: block;
+  width: 64px;
+  height: 64px;
+}
+
+.albatross-way-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--c);
+  opacity: 0;
+}
+
+.albatross-way-text {
+  grid-area: 1 / 2;
+}
+
+.albatross-way-text strong {
+  display: block;
+  margin-bottom: 0.15rem;
+  color: #0c111d;
+  font-size: 1.0625rem;
+}
+
+.albatross-way-text span {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .albatross-motion .albatross-ways {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .albatross-motion .albatross-ways-logo {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: #06283b;
+    box-shadow: 0 0 0 1px rgba(232, 201, 168, 0.3), 0 10px 28px -6px rgba(12, 17, 29, 0.45);
+    opacity: 0;
+    transform: scale(0.3) rotate(-40deg);
+    transition: transform 0.6s ease, opacity 0.4s ease;
+  }
+
+  .albatross-motion .albatross-ways-logo img {
+    width: 60px;
+    height: 60px;
+  }
+
+  .albatross-motion .albatross-way-icon {
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s ease;
+  }
+
+  .albatross-motion .albatross-way-dot {
+    transform: scale(0.3);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  .albatross-motion .is-visible .albatross-way-icon {
+    opacity: 0;
+    transform: translate(var(--dx, 0), var(--dy, 0)) scale(0.55);
+    transition: transform 1s cubic-bezier(0.6, 0, 0.3, 1) 1.2s, opacity 0.45s ease 1.8s;
+  }
+
+  .albatross-motion .is-visible .albatross-ways-logo {
+    opacity: 1;
+    transform: none;
+    transition: transform 1.1s cubic-bezier(0.2, 0.8, 0.2, 1.15) 1.9s, opacity 0.6s ease 1.9s;
+  }
+
+  .albatross-motion .is-visible .albatross-way-dot {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.5s ease 2.3s, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1.3) 2.3s;
+  }
+
+  .albatross-motion .albatross-ways-logo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 2px solid #e8c9a8;
+    border-radius: 50%;
+    opacity: 0;
+  }
+
+  .albatross-motion .is-visible .albatross-ways-logo::after {
+    animation: albatross-merge-ring 1.4s ease-out 2.5s both;
+  }
+}
+
+/* Narrow screens: the bird above the rows, so the descriptions keep the width. */
+@media (prefers-reduced-motion: no-preference) and (max-width: 640px) {
+  .albatross-motion .albatross-ways {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+
+  .albatross-motion .albatross-ways-list {
+    width: 100%;
+  }
+}
+
+/* Memory and space as shares of a typical system. The bars grow when they come into view. */
+
+.albatross-meters {
+  display: grid;
+  gap: 1.75rem;
+  padding: 1.75rem;
+  border: 1px solid #e0e0e1;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.albatross-meter-group h3 {
+  padding: 0;
+  margin-bottom: 0.75rem;
+  color: #0c111d;
+  font-size: 1.0625rem;
+}
+
+.albatross-meter {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr) 3rem;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+}
+
+.albatross-meter-track {
+  height: 14px;
+  border-radius: 7px;
+  background: #ececeb;
+  overflow: hidden;
+}
+
+.albatross-meter-fill {
+  display: block;
+  width: var(--w);
+  min-width: 8px;
+  height: 100%;
+  border-radius: 7px;
+  background: #9aa3b5;
+}
+
+.albatross-meter-ours .albatross-meter-fill {
+  background: linear-gradient(90deg, #11db76, #109cbf);
+}
+
+.albatross-meter-ours .albatross-meter-label,
+.albatross-meter-ours .albatross-meter-value {
+  color: #0c111d;
+  font-weight: 600;
+}
+
+.albatross-meter-value {
+  text-align: right;
+}
+
+.albatross-meters .albatross-meters-note {
+  margin: 0;
+  color: #656464;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .albatross-motion .albatross-meter-fill {
+    width: 0;
+    transition: width 1.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .albatross-motion .albatross-meter-ours .albatross-meter-fill {
+    transition-delay: 0.5s;
+  }
+
+  .albatross-motion .is-visible .albatross-meter-fill {
+    width: var(--w);
+  }
+}
+
+@media screen and (max-width: 420px) {
+  .albatross-meter {
+    grid-template-columns: 6.5rem minmax(0, 1fr) 2.75rem;
+    font-size: 0.875rem;
+  }
+}
+
 /* Each scene, and each line in it, rises out of a blur as it comes into view and sinks back as it leaves. */
 @media (prefers-reduced-motion: no-preference) {
   .albatross-film-ready .albatross-scene-text > *,
@@ -1823,15 +2056,17 @@ main.site-main-wide > .row {
   transform: rotate(calc(var(--i) * 36deg)) translateY(-237%) rotate(calc(var(--i) * -36deg));
 }
 
+/* Not cut to circles: some of the app icons are rounded squares. */
 .albatross-ring-app img {
   display: block;
   width: 100%;
   height: 100%;
-  border-radius: 50%;
+  object-fit: contain;
 }
 
-/* Only one thing is highlighted at a time, as on the real home screen. */
+/* Only one thing is highlighted at a time, as on the real home screen. The first app, Files and folders, is round. */
 .albatross-ring-focus img {
+  border-radius: 50%;
   box-shadow: 0 0 0 3px #000, 0 0 0 6px #7ea9a2;
 }
 
@@ -1934,10 +2169,10 @@ main.site-main-wide > .row {
   flex: none;
   width: 48px;
   height: 48px;
-  border-radius: 50%;
 }
 
 .albatross-app-glyph {
+  border-radius: 50%;
   display: grid;
   place-items: center;
   background: #06283b;

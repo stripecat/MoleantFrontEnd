@@ -18,18 +18,42 @@ $albatrosspage = "index";
 include __DIR__ . "/../inc/header.php";
 include __DIR__ . "/inc/bar.php";
 
-# The apps around the bird in the picture of the home screen, clockwise from the top.
+# The apps around the bird in the picture of the home screen, clockwise from the top, in the order of the real ring.
 $ringapps = array(
-	array("app-files.svg", "Diggy"),
-	array("app-inks.svg", "Inks"),
-	array("app-cells.svg", "Cells"),
+	array("app-folders.png", "Files and folders"),
+	array("app-terminal.svg", "Terminal"),
+	array("app-inks.png", "Inks"),
+	array("app-cells.png", "Cells"),
+	array("app-apps.png", "Apps"),
+	array("app-settings.svg", "Settings"),
 	array("app-email.svg", "Emails"),
 	array("app-squid.png", "Squid"),
 	array("app-ondeck.svg", "On Deck"),
 	array("app-clock.svg", "Tick Tock"),
-	array("app-software.svg", "Apps"),
-	array("app-terminal.svg", "Terminal"),
-	array("app-settings.svg", "Settings"),
+);
+
+# The three ways to use Albatross, in the film and in the section about the controls. The icons are drawn like the
+# app icons of Albatross: a white symbol on a circle in one of its colours (Fjord, Aurora Green, Cloudberry), with the
+# cut-outs in the circle's colour.
+$ways = array(
+	"keyboard" => array(
+		"name" => "Keyboard and mouse",
+		"colour" => "#466b8f",
+		"text" => "The arrows and Enter reach everything, and Space starts a search. Hold Esc to go home.",
+		"icon" => '<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#466b8f"/><rect x="9" y="23" width="32" height="19" rx="3" fill="#fff"/><g fill="#466b8f"><rect x="13" y="27" width="4" height="3" rx="1"/><rect x="19" y="27" width="4" height="3" rx="1"/><rect x="25" y="27" width="4" height="3" rx="1"/><rect x="31" y="27" width="6" height="3" rx="1"/><rect x="13" y="32" width="6" height="3" rx="1"/><rect x="21" y="32" width="4" height="3" rx="1"/><rect x="27" y="32" width="4" height="3" rx="1"/><rect x="33" y="32" width="4" height="3" rx="1"/><rect x="17" y="37" width="16" height="2.5" rx="1"/></g><rect x="45" y="24" width="11" height="18" rx="5.5" fill="#fff"/><rect x="49.75" y="27" width="1.5" height="5" rx="0.75" fill="#466b8f"/></svg>',
+	),
+	"touch" => array(
+		"name" => "Touch",
+		"colour" => "#397b70",
+		"text" => "Large targets, and a keyboard on the screen when there is no other. Hold the bird in the corner to go home.",
+		"icon" => '<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#397b70"/><rect x="18.5" y="12.5" width="27" height="39" rx="4" fill="none" stroke="#fff" stroke-width="3"/><circle cx="32" cy="31" r="4.5" fill="#fff"/><circle cx="32" cy="31" r="9.5" fill="none" stroke="#fff" stroke-width="2" opacity="0.6"/><rect x="28" y="45.5" width="8" height="2" rx="1" fill="#fff"/></svg>',
+	),
+	"gamepad" => array(
+		"name" => "Gamepad",
+		"colour" => "#b8692a",
+		"text" => "Move with the pad, choose with A and go back with B. The middle button takes you home.",
+		"icon" => '<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#b8692a"/><path d="M21 22h22a10 10 0 0 1 9.7 7.6l2.9 11.6a5 5 0 0 1-8.7 4.4L42.5 41h-21l-4.4 4.6a5 5 0 0 1-8.7-4.4l2.9-11.6A10 10 0 0 1 21 22z" fill="#fff"/><g fill="#b8692a"><rect x="17.5" y="29.5" width="11" height="3.5" rx="1"/><rect x="21.25" y="25.75" width="3.5" height="11" rx="1"/><circle cx="43" cy="28" r="2.2"/><circle cx="47.5" cy="32" r="2.2"/><circle cx="38.5" cy="32" r="2.2"/><circle cx="43" cy="36" r="2.2"/></g></svg>',
+	),
 );
 
 ?>
@@ -115,19 +139,18 @@ $ringapps = array(
 
 		<div class="albatross-scene">
 			<div class="albatross-scene-text">
-				<!-- The three ways in come together as the bird. Drawn like the app icons of Albatross: a white symbol on
-				     a circle in one of its colours (Fjord, Aurora Green, Cloudberry), the cut-outs in the circle's colour. -->
+				<!-- The three ways in ($ways above) come together as the bird. -->
 				<div class="albatross-merge" role="img" aria-label="Keyboard and mouse, touch and gamepad come together as the Albatross logo">
 					<span class="albatross-merge-item" style="--x:-1">
-						<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#466b8f"/><rect x="9" y="23" width="32" height="19" rx="3" fill="#fff"/><g fill="#466b8f"><rect x="13" y="27" width="4" height="3" rx="1"/><rect x="19" y="27" width="4" height="3" rx="1"/><rect x="25" y="27" width="4" height="3" rx="1"/><rect x="31" y="27" width="6" height="3" rx="1"/><rect x="13" y="32" width="6" height="3" rx="1"/><rect x="21" y="32" width="4" height="3" rx="1"/><rect x="27" y="32" width="4" height="3" rx="1"/><rect x="33" y="32" width="4" height="3" rx="1"/><rect x="17" y="37" width="16" height="2.5" rx="1"/></g><rect x="45" y="24" width="11" height="18" rx="5.5" fill="#fff"/><rect x="49.75" y="27" width="1.5" height="5" rx="0.75" fill="#466b8f"/></svg>
+						<?php echo $ways["keyboard"]["icon"]; ?>
 						<span class="albatross-merge-label">Keyboard and mouse</span>
 					</span>
 					<span class="albatross-merge-item" style="--x:0">
-						<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#397b70"/><rect x="18.5" y="12.5" width="27" height="39" rx="4" fill="none" stroke="#fff" stroke-width="3"/><circle cx="32" cy="31" r="4.5" fill="#fff"/><circle cx="32" cy="31" r="9.5" fill="none" stroke="#fff" stroke-width="2" opacity="0.6"/><rect x="28" y="45.5" width="8" height="2" rx="1" fill="#fff"/></svg>
+						<?php echo $ways["touch"]["icon"]; ?>
 						<span class="albatross-merge-label">Touch</span>
 					</span>
 					<span class="albatross-merge-item" style="--x:1">
-						<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#b8692a"/><path d="M21 22h22a10 10 0 0 1 9.7 7.6l2.9 11.6a5 5 0 0 1-8.7 4.4L42.5 41h-21l-4.4 4.6a5 5 0 0 1-8.7-4.4l2.9-11.6A10 10 0 0 1 21 22z" fill="#fff"/><g fill="#b8692a"><rect x="17.5" y="29.5" width="11" height="3.5" rx="1"/><rect x="21.25" y="25.75" width="3.5" height="11" rx="1"/><circle cx="43" cy="28" r="2.2"/><circle cx="47.5" cy="32" r="2.2"/><circle cx="38.5" cy="32" r="2.2"/><circle cx="43" cy="36" r="2.2"/></g></svg>
+						<?php echo $ways["gamepad"]["icon"]; ?>
 						<span class="albatross-merge-label">Gamepad</span>
 					</span>
 					<span class="albatross-merge-arrow" aria-hidden="true"><i class="zmdi zmdi-long-arrow-right"></i></span>
@@ -197,7 +220,7 @@ $ringapps = array(
 			</div>
 
 			<div class="about-stats">
-				<div class="about-stat"><strong>2 GB</strong><span>Memory it is built for</span></div>
+				<div class="about-stat"><strong>2 GB</strong><span>Disk space it is built for</span></div>
 				<div class="about-stat"><strong>&lt; 500 MB</strong><span>Goal for memory in use when idle</span></div>
 				<div class="about-stat"><strong>0</strong><span>Telemetry</span></div>
 			</div>
@@ -240,37 +263,77 @@ $ringapps = array(
 	</div>
 </section>
 
-<section class="site-section about-story albatross-grey" aria-labelledby="home-title">
+<!-- Light on resources: what a typical system keeps for itself, against Albatross, as shares and not as figures.
+     A typical system: about 16 GB of memory and 30 to 35 GB of space. Albatross: its goals, 500 MB of memory when
+     nothing else runs and 2 GB of space, which is 3 % and 6 %. The bars grow when they come into view. -->
+<section class="site-section about-story albatross-grey" aria-labelledby="room-title">
 	<div class="site-section-inner about-story-grid">
 		<div>
-			<span class="site-eyebrow">The home screen</span>
-			<h2 id="home-title">One ring, one bird</h2>
-			<p>Instead of a desktop full of windows and menus, Albatross opens to a ring of apps around the bird. Volume, network, battery and the power button sit around the half circle at the bottom, and a search box at the top finds apps, settings, your files and things on the web.</p>
-			<p>Every app has the albatross button in its top left corner. Hold it, or hold Esc, while a circle closes around it, and you are back home. Let go early and nothing happens.</p>
+			<span class="site-eyebrow">Light on resources</span>
+			<h2 id="room-title">More of your computer, for you</h2>
+			<p>A typical system today keeps a large part of the computer for itself, before you have opened a single thing. Albatross makes do with a small fraction.</p>
+			<p>That leaves the power for what you actually want to do. When you play or create something, it gets as much of the computer as possible.</p>
 		</div>
 
-		<ul class="about-points">
-			<li>
-				<span class="about-point-icon" aria-hidden="true"><i class="zmdi zmdi-keyboard"></i></span>
-				<span><strong>Keyboard and mouse</strong><span>The arrows and Enter go everywhere. Space starts a search.</span></span>
-			</li>
-			<li>
-				<span class="about-point-icon" aria-hidden="true"><i class="zmdi zmdi-smartphone-android"></i></span>
-				<span><strong>Touch</strong><span>Large targets, and a keyboard on the screen when there is no other.</span></span>
-			</li>
-			<li>
-				<span class="about-point-icon" aria-hidden="true"><i class="zmdi zmdi-gamepad"></i></span>
-				<span><strong>Gamepad</strong><span>Made for the sofa as well as the desk.</span></span>
-			</li>
-			<li>
-				<span class="about-point-icon" aria-hidden="true"><i class="zmdi zmdi-accounts"></i></span>
-				<span><strong>Profiles</strong><span>Several people can share one computer, each with their own files, accounts and chats.</span></span>
-			</li>
-		</ul>
+		<div class="albatross-meters albatross-reveal">
+			<div class="albatross-meter-group">
+				<h3>Memory</h3>
+				<div class="albatross-meter">
+					<span class="albatross-meter-label">A typical system</span>
+					<span class="albatross-meter-track" aria-hidden="true"><span class="albatross-meter-fill" style="--w:100%"></span></span>
+					<span class="albatross-meter-value">100%</span>
+				</div>
+				<div class="albatross-meter albatross-meter-ours">
+					<span class="albatross-meter-label">Albatross</span>
+					<span class="albatross-meter-track" aria-hidden="true"><span class="albatross-meter-fill" style="--w:3%"></span></span>
+					<span class="albatross-meter-value">3%</span>
+				</div>
+			</div>
+			<div class="albatross-meter-group">
+				<h3>Space on the computer</h3>
+				<div class="albatross-meter">
+					<span class="albatross-meter-label">A typical system</span>
+					<span class="albatross-meter-track" aria-hidden="true"><span class="albatross-meter-fill" style="--w:100%"></span></span>
+					<span class="albatross-meter-value">100%</span>
+				</div>
+				<div class="albatross-meter albatross-meter-ours">
+					<span class="albatross-meter-label">Albatross</span>
+					<span class="albatross-meter-track" aria-hidden="true"><span class="albatross-meter-fill" style="--w:6%"></span></span>
+					<span class="albatross-meter-value">6%</span>
+				</div>
+			</div>
+			<p class="albatross-meters-note">Compared with a typical system today. For Albatross, what it aims for when nothing else is running.</p>
+		</div>
 	</div>
 </section>
 
-<section class="site-section albatross-light" id="albatross-apps" aria-labelledby="apps-title">
+<!-- The three ways in: an icon and a description on each row. When the rows come into view the icons glide together
+     into the bird beside them, as in the film, and leave the descriptions as three points. -->
+<section class="site-section about-story" aria-labelledby="home-title">
+	<div class="site-section-inner about-story-grid">
+		<div>
+			<span class="site-eyebrow">Easy to use</span>
+			<h2 id="home-title">Three ways in, one system</h2>
+			<p>Albatross is built from the ground up to work just as well with a keyboard and mouse, touch or a gamepad. Use what you have: an old computer, a tablet, or a gamepad on the sofa.</p>
+			<p>It opens to a ring of apps around the bird, with a search at the top. Every app has the albatross button in its top left corner: hold it while a circle closes around it, and you are back home. Several people can share one computer, each with their own files, accounts and chats.</p>
+		</div>
+
+		<div class="albatross-ways albatross-reveal">
+			<span class="albatross-ways-logo" aria-hidden="true"><img src="/image/albatross/mark-pine.svg" width="60" height="60" alt=""></span>
+			<ul class="albatross-ways-list">
+<?php foreach ($ways as $way) { ?>
+				<li class="albatross-way" style="--c:<?php echo H($way["colour"]); ?>">
+					<span class="albatross-way-icon" aria-hidden="true"><?php echo $way["icon"]; ?></span>
+					<span class="albatross-way-dot" aria-hidden="true"></span>
+					<span class="albatross-way-text"><strong><?php echo H($way["name"]); ?></strong><span><?php echo H($way["text"]); ?></span></span>
+				</li>
+<?php } ?>
+			</ul>
+		</div>
+	</div>
+</section>
+
+<section class="site-section albatross-grey" id="albatross-apps" aria-labelledby="apps-title">
 	<div class="site-section-inner">
 		<div class="site-section-head">
 			<span class="site-eyebrow">Apps</span>
@@ -284,15 +347,15 @@ $ringapps = array(
 				<span><strong>Web</strong><span>Firefox, without the clutter, with DuckDuckGo for search.</span></span>
 			</li>
 			<li class="albatross-app">
-				<img src="/image/albatross/app-files.svg" width="48" height="48" alt="">
-				<span><strong>Diggy</strong><span>Your files, and your OneDrive, Google Drive and Dropbox, in one place.</span></span>
+				<img src="/image/albatross/app-folders.png" width="48" height="48" alt="">
+				<span><strong>Files and folders</strong><span>Your files, and your OneDrive, Google Drive and Dropbox, in one place.</span></span>
 			</li>
 			<li class="albatross-app">
-				<img src="/image/albatross/app-inks.svg" width="48" height="48" alt="">
+				<img src="/image/albatross/app-inks.png" width="48" height="48" alt="">
 				<span><strong>Inks</strong><span>Write documents. Saved automatically, as Word files or plain text.</span></span>
 			</li>
 			<li class="albatross-app">
-				<img src="/image/albatross/app-cells.svg" width="48" height="48" alt="">
+				<img src="/image/albatross/app-cells.png" width="48" height="48" alt="">
 				<span><strong>Cells</strong><span>Simple spreadsheets. Opens and saves Excel files and CSV.</span></span>
 			</li>
 			<li class="albatross-app">
@@ -308,7 +371,7 @@ $ringapps = array(
 				<span><strong>On Deck</strong><span>What there is to do: notes, starred mail, files and messages, with due dates.</span></span>
 			</li>
 			<li class="albatross-app">
-				<img src="/image/albatross/app-software.svg" width="48" height="48" alt="">
+				<img src="/image/albatross/app-apps.png" width="48" height="48" alt="">
 				<span><strong>Apps</strong><span>More from Flathub or Debian, games from Steam and cloud games. Each store is off until you turn it on.</span></span>
 			</li>
 			<li class="albatross-app">
